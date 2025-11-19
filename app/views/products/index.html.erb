@@ -1,3 +1,9 @@
-<% @products.each do |product| %>
-  <%= render partial: 'product_item', locals: { product: product } %>
-<% end %>
+<div class="max-w-7xl mx-auto">
+  <h1 class="text-4xl font-bold text-gray-800 mb-8">Our Sweet Collection</h1>
+  
+  <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+    <% @products.each do |product| %>
+      <%= render partial: 'product_card', locals: { product: product } %>
+    <% end %>
+  </div>
+</div>

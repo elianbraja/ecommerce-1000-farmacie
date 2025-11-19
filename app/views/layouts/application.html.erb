@@ -25,6 +25,7 @@
 
   <body>
     <%= render partial: 'header' %>
+    <%= render "shared/flash", notice: flash[:notice], alert: flash[:alert] %>
     <div class="mx-10 mt-5">
       <%= yield %>
     </div>

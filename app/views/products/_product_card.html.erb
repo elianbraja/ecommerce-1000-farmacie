@@ -1,0 +1,39 @@
+<div class="bg-white rounded-xl shadow-md hover:shadow-xl transition-shadow duration-300 overflow-hidden group">
+  <%= link_to product_path(product), class: "block", data: { turbo_frame: "_top" } do %>
+    <div class="relative aspect-square bg-gradient-to-br from-purple-50 to-pink-50 overflow-hidden">
+      <%= image_tag(
+        image_path(product.image_url),
+        alt: product.name,
+        class: "w-full h-full object-contain p-6 group-hover:scale-110 transition-transform duration-300"
+      ) %>
+    </div>
+    
+    <div class="p-6">
+      <h3 class="text-xl font-bold text-gray-800 mb-2 group-hover:text-purple-600 transition-colors">
+        <%= product.name %>
+      </h3>
+      
+      <p class="text-gray-600 text-sm mb-4 line-clamp-2">
+        <%= product.description %>
+      </p>
+      
+      <div class="flex items-center justify-between">
+        <span class="text-2xl font-bold text-purple-600">
+          <%= format_price(product.selling_price) %>
+        </span>
+      </div>
+    </div>
+  <% end %>
+  
+  <div class="px-6 pb-6">
+    <%= button_to add_item_cart_path(product_id: product.id), 
+                  method: :post,
+                  class: "w-full bg-gradient-to-r from-purple-500 to-pink-500 hover:from-purple-600 hover:to-pink-600 text-white font-semibold py-3 px-6 rounded-lg transition-all duration-300 transform hover:scale-105 flex items-center justify-center gap-2" do %>
+      <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" viewBox="0 0 20 20" fill="currentColor">
+        <path d="M3 1a1 1 0 000 2h1.22l.305 1.222a.997.997 0 00.01.042l1.358 5.43-.893.892C3.74 11.846 4.632 14 6.414 14H15a1 1 0 000-2H6.414l1-1H14a1 1 0 00.894-.553l3-6A1 1 0 0017 3H6.28l-.31-1.243A1 1 0 005 1H3zM16 16.5a1.5 1.5 0 11-3 0 1.5 1.5 0 013 0zM6.5 18a1.5 1.5 0 100-3 1.5 1.5 0 000 3z" />
+      </svg>
+      Add to Cart
+    <% end %>
+  </div>
+</div>
+
