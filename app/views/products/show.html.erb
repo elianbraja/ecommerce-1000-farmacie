@@ -9,11 +9,7 @@
   <div class="bg-white rounded-2xl shadow-xl overflow-hidden">
     <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
       <div class="bg-gradient-to-br from-purple-50 to-pink-50 p-12 flex items-center justify-center">
-        <%= image_tag(
-          image_path(@product.image_url),
-          alt: @product.name,
-          class: "max-w-full h-auto max-h-96 object-contain"
-        ) %>
+        <%= image_tag(image_path(@product.image_url), alt: @product.name, width: 200, height: 200) %>
       </div>
 
       <div class="p-8 lg:p-12 flex flex-col justify-between">
