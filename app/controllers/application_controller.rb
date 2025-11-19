@@ -4,4 +4,16 @@ class ApplicationController < ActionController::Base
 
   # Changes to the importmap will invalidate the etag for HTML responses
   stale_when_importmap_changes
+
+  helper_method :current_cart, :current_cart_service
+
+  private
+
+  def current_cart
+    @current_cart ||= current_cart_service.cart
+  end
+
+  def current_cart_service
+    @current_cart_service ||= CartService.find_or_create_by_session(session)
+  end
 end
