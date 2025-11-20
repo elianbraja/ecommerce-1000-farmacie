@@ -1,14 +1,39 @@
-# 1000farmacie's fullstack recruiting test
+# Candy Shop E-Commerce
 
-Build a Ruby on Rails application to handle an e-commerce platform. The test consist on a reduced scope of a larger system.
-It's requested to build views, models and logics for:
-- product page: it's mandatory to handle product name, description, image and price
-- cart page: it's mandatory to handle cart item list and total price
+A modern e-commerce platform built with Ruby on Rails 8 and Hotwire.
 
-We prefer usage of TailwindCSS, ERB, Turbo and Stimulus as the standard Rails way.
+## Features
 
-A base application with models is provided, complete of RSpec tests, it's asked to extend it implementing the points above. Only the unstyled product listing page is provided.
+- Product catalog with detail pages
+- Shopping cart with real-time updates (Turbo Streams)
+- Responsive design with TailwindCSS
+- Service layer architecture for clean business logic
 
-As per styling, it's up to you to decide what will be the style of the e-commerce. There are no strong requirements and it can also be a very simple design, evaluation will be lightweight on the final style result.
+## Quick Start
 
-Page responsiveness is a plus.
+```bash
+bundle install
+bin/rails db:create db:migrate
+bin/rails db:seed
+bin/dev
+```
+
+Visit `http://localhost:3000`
+
+## Tech Stack
+
+- Ruby on Rails 8.1
+- Hotwire (Turbo + Stimulus)
+- TailwindCSS
+- SQLite3
+- RSpec
+
+## Testing
+
+```bash
+bundle exec rspec
+```
+
+## License
+
+MIT
