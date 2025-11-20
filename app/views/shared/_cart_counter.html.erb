@@ -1,0 +1,9 @@
+<%= turbo_frame_tag "cart_counter" do %>
+  <%= link_to cart_path, class: "flex items-center gap-2 px-4 py-2 bg-white/20 hover:bg-white/30 rounded-lg transition-colors", data: { turbo_frame: "_top" } do %>
+    <%= render "shared/cart_icon", size: "h-6 w-6" %>
+    <span class="font-semibold">
+      <%= cart.total_items %>
+    </span>
+  <% end %>
+<% end %>
+
