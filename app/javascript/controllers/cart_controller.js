@@ -4,10 +4,6 @@ export default class extends Controller {
   static targets = ["quantity", "subtotal"]
   static values = { price: Number }
 
-  connect() {
-    this.updateSubtotal()
-  }
-
   updateSubtotal() {
     if (this.hasSubtotalTarget && this.hasQuantityTarget) {
       const quantity = parseInt(this.quantityTarget.value) || 0
