@@ -29,4 +29,3 @@ class CartItemService
     nil
   end
 end
-

@@ -1,5 +1,5 @@
 class CartsController < ApplicationController
-  before_action :set_cart_item, only: [:update_item, :remove_item]
+  before_action :set_cart_item, only: [ :update_item, :remove_item ]
 
   def show
     @cart = current_cart
@@ -25,9 +25,9 @@ class CartsController < ApplicationController
 
   def update_item
     quantity = params[:quantity].to_i
-    
+
     current_cart_service.update_item_quantity(@cart_item, quantity)
-    
+
     respond_to do |format|
       format.turbo_stream do
         render turbo_stream: [
@@ -79,4 +79,3 @@ class CartsController < ApplicationController
     @cart_item = current_cart.cart_items.find(params[:id])
   end
 end
-

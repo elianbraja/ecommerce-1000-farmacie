@@ -8,7 +8,7 @@ class CartService
   def self.find_or_create_by_session(session)
     cart = if session[:cart_id]
              Cart.find_by(id: session[:cart_id])
-           end
+    end
 
     unless cart
       cart = Cart.create!
@@ -40,4 +40,3 @@ class CartService
     cart.cart_items.destroy_all
   end
 end
-
